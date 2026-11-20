@@ -71,12 +71,13 @@ export function IntroSplash({ onDone }: IntroSplashProps) {
 
       const rand = rng(7);
       const sr = stage.getBoundingClientRect();
-      const wr = word.getBoundingClientRect();
       const fs = parseFloat(getComputedStyle(word).fontSize);
 
-      // impact point = centre of the wordmark
-      const ix = wr.left + wr.width / 2 - sr.left;
-      const iy = wr.top + wr.height / 2 - sr.top;
+      // impact point = just under the "o" of "yon" in the finished word (measured before the timeline
+      // moves anything, so this is where that letter ends up once the word has lined up)
+      const o = letters[WORD.indexOf("o")].getBoundingClientRect();
+      const ix = o.left + o.width / 2 - sr.left;
+      const iy = o.bottom - sr.top;
       const R = Math.min(sr.width * 0.44, fs * 4.4);
 
       // shuffled angle slots so letters land out of order
@@ -91,26 +92,33 @@ export function IntroSplash({ onDone }: IntroSplashProps) {
       // 1. the drop
       const dropSize = fs * 0.42;
       const drop = el("splash-drop", liquid, dropSize * 0.72, ix, iy, dropSize);
-      tl.set(drop, { y: -(iy + dropSize * 2), scaleX: 0.9, scaleY: 1.2 })
-        .to(drop, { y: 0, duration: 0.65, ease: "power2.in" }, 0.15)
+      // falls a little longer, stretching as it speeds up, then flattens into the surface and melts away
+      // (the old 0.09s squash + snap-out read as a hard pop)
+      tl.set(drop, { y: -(iy + dropSize * 2), scaleX: 0.95, scaleY: 1.05 })
+        .to(drop, { y: 0, duration: 0.85, ease: "power2.in" }, 0.15)
+        .to(drop, { scaleX: 0.85, scaleY: 1.3, duration: 0.85, ease: "power1.in" }, 0.15)
         .addLabel("hit")
         .to(
           drop,
-          { scaleX: 2.3, scaleY: 0.25, duration: 0.09, ease: "power1.out" },
+          { scaleX: 2.6, scaleY: 0.18, duration: 0.16, ease: "sine.out" },
           "hit",
         )
-        .to(drop, { scale: 0, duration: 0.2, ease: "power2.in" }, "hit+=0.09");
+        .to(
+          drop,
+          { scaleX: 3.2, scaleY: 0, opacity: 0, duration: 0.35, ease: "sine.inOut" },
+          "hit+=0.12",
+        );
 
       // 2. ripples
       for (let r = 0; r < 3; r++) {
-        const ring = el("splash-ring", rings, fs * 7, ix, iy, fs * 1.7);
+        const ring = el("splash-ring", rings, fs * 7, ix, iy, fs * 1.4);
         tl.fromTo(
           ring,
           { scale: 0.05, opacity: 0.7 },
           // immediateRender off: a fromTo applies its "from" at build time, which showed the rings
           // as small flat marks at the impact point before the drop had even landed
-          { scale: 1, opacity: 0, duration: 1.2, ease: "power2.out", immediateRender: false },
-          `hit+=${r * 0.16}`,
+          { scale: 1, opacity: 0, duration: 1.6, ease: "sine.out", immediateRender: false },
+          `hit+=${r * 0.22}`,
         );
       }
 
