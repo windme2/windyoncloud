@@ -24,30 +24,30 @@ export const landingPageDrafts: LandingPage[] = [
     title: "Roast & Co",
     kind: "Coffee roaster",
     image: "/assets/screenshots/roast-preview.webp",
-    link: "https://windle.vercel.app", // MOCK link
+    link: "", // MOCK link
   },
   {
     title: "Mock Landing 2",
     kind: "Fitness studio",
-    image: "/assets/screenshots/windspace-preview.webp",
-    link: "https://windle.vercel.app", // MOCK link
+    image: "/assets/screenshots/stride-preview.webp",
+    link: "", // MOCK link
   },
   {
     title: "Mock Landing 3",
     kind: "Skincare brand",
-    image: "/assets/screenshots/windsphere-preview.webp",
-    link: "https://windle.vercel.app", // MOCK link
+    image: "/assets/screenshots/hikari-preview.webp",
+    link: "", // MOCK link
   },
   {
     title: "Mock Landing 4",
     kind: "Co-working space",
     image: "/assets/screenshots/routeline-preview.webp",
-    link: "https://windle.vercel.app", // MOCK link
+    link: "", // MOCK link
   },
   {
     title: "Mock Landing 5",
     kind: "Event / conference",
     image: "/assets/screenshots/stockflow-preview.webp",
-    link: "https://windle.vercel.app", // MOCK link
+    link: "", // MOCK link
   },
 ];
