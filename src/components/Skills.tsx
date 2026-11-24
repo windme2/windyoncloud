@@ -17,8 +17,7 @@ const certifications = allCertifications.filter((c) => !c.hidden);
  */
 export function Skills() {
   // Basic-level skills stay out of the grid (they weaken the picture) and are
-  // listed once, quietly, as "also familiar with". Deployment merges into
-  // DevOps, and empty groups disappear.
+  // listed once, quietly, as "also familiar with". Empty groups disappear.
   const familiar: string[] = [];
   const grouped = (
     Object.keys(skillsData) as Array<keyof typeof skillsData>
@@ -32,20 +31,7 @@ export function Skills() {
     });
     return { key, label: tabLabels[key], items };
   });
-  const groups = grouped
-    .map((g) =>
-      g.key === "devops"
-        ? {
-            ...g,
-            label: "DevOps & Cloud",
-            items: [
-              ...g.items,
-              ...(grouped.find((x) => x.key === "deployment")?.items ?? []),
-            ],
-          }
-        : g,
-    )
-    .filter((g) => g.key !== "deployment" && g.items.length > 0);
+  const groups = grouped.filter((g) => g.items.length > 0);
 
   const [activeKey, setActiveKey] = useState<string>(
     groups[0]?.key ?? "frontend",
