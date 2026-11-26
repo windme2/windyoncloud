@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Laptop } from "@/components/Laptop";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
@@ -165,19 +166,17 @@ export default async function CaseStudyPage({
             </div>
           )}
 
-          <div className="reveal glass relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl p-2 md:p-3">
-            <div className="relative h-full w-full overflow-hidden rounded-2xl">
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                loading="eager"
-                fetchPriority="high"
-                className="object-cover"
-                sizes="(max-width: 1200px) 100vw, 1150px"
-              />
-            </div>
-          </div>
+          <Laptop className="reveal mx-auto mt-12 max-w-5xl">
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              loading="eager"
+              fetchPriority="high"
+              className="object-cover object-top"
+              sizes="(max-width: 1100px) 90vw, 900px"
+            />
+          </Laptop>
 
           {/* Side panel (facts) + statement */}
           <div className="mt-16 grid gap-12 md:mt-24 md:grid-cols-12 md:gap-16">

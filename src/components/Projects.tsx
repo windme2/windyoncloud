@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/SectionHeading";
 import { LandingStrip } from "@/components/LandingStrip";
 import { AccessBadge } from "@/components/AccessBadge";
+import { Laptop } from "@/components/Laptop";
 import { getLenis } from "@/lib/lenis";
 import { useSlidingPill } from "@/lib/useSlidingPill";
 
@@ -48,31 +49,28 @@ function ProjectList({
               transformOrigin: "50% 0%",
             }}
           >
-            {/* Image: wipes in, tilts with the pointer, photo drifts inside the frame */}
+            {/* Image: a laptop that wipes in and tilts with the pointer; the screenshot is shown whole */}
             <div
               className={cn(
-                "relative md:row-start-1 md:col-span-8",
-                flip ? "md:col-start-5" : "md:col-start-1",
+                "relative px-5 pt-7 sm:px-8 md:row-start-1 md:col-span-7 md:px-0 md:pt-0",
+                flip ? "md:col-start-6" : "md:col-start-1",
               )}
             >
               <div
                 data-tilt
-                className="reveal-clip transition-transform duration-300 ease-out will-change-transform"
+                className="reveal-clip transition-transform duration-300 ease-out will-change-transform [--clip-r:clamp(0.6rem,1.6vw,1.25rem)]"
               >
-                <div className="glass relative aspect-[16/10] overflow-hidden max-md:!rounded-none max-md:!border-0 max-md:!bg-transparent max-md:!p-0 max-md:!shadow-none md:rounded-2xl md:p-1.5">
-                  <div className="relative h-full w-full overflow-hidden md:rounded-xl">
-                    <div
-                      data-parallax="0.06"
-                      className="proj-zoom absolute -inset-y-[9%] inset-x-0"
-                    >
+                <Laptop base={false} className="transition-transform duration-700 ease-out md:group-hover:-translate-y-1.5">
+                  <div className="relative h-full w-full">
+                    <div className="proj-zoom absolute inset-0">
                       <Image
                         src={project.image}
                         alt={project.title}
                         fill
                         loading={eagerFirst && index === 0 ? "eager" : undefined}
                         fetchPriority={eagerFirst && index === 0 ? "high" : undefined}
-                        className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
-                        sizes="(max-width: 768px) 100vw, 62vw"
+                        className="object-cover object-top"
+                        sizes="(max-width: 768px) 90vw, 52vw"
                       />
                     </div>
                     <Link
@@ -116,11 +114,11 @@ function ProjectList({
                       )}
                     </div>
                   </div>
-                </div>
+                </Laptop>
               </div>
             </div>
 
-            {/* Info card: overlaps the image and drifts at a different speed */}
+            {/* Info card: sits beside the laptop and drifts at a different speed */}
             <div
               data-parallax={flip ? "0.05" : "-0.05"}
               className={cn(
