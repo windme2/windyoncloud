@@ -11,6 +11,7 @@ import {
   Server,
   Terminal,
   PenTool,
+  Armchair,
 } from "lucide-react";
 
 export const educationData = [
@@ -48,7 +49,17 @@ export const educationData = [
 
 export const experienceData = [
   {
-    year: "Jan 2018 - Mar 2020",
+    year: "Feb 2018 - Jan 2019",
+    title: "Product Design",
+    subtitle: "Furniture & Industrial Design",
+    company: "Modernform Group Public Company Limited",
+    description:
+      "Supported the design team in developing office furniture: drafted technical drawings in AutoCAD, built 3D models and renderings for design reviews, and prepared specifications that carried designs through to production.",
+    icon: Armchair,
+    status: "completed",
+  },
+  {
+    year: "Feb 2019 - Mar 2020",
     title: "Packaging & Warehouse Operation",
     subtitle: "Industrial Manufacturing",
     company: "Apex Plastech (Thailand) Company Limited",
