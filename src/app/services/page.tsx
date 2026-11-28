@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -122,7 +123,12 @@ function DirectChannels() {
   );
 }
 
+// Hidden: services are moving to their own site (studio.windyoncloud.me). Set true to bring the page back.
+const SERVICES_LIVE = false;
+
 export default function ServicesPage() {
+  if (!SERVICES_LIVE) notFound();
+
   const samples = projects.filter((p) => p.featured).slice(0, 3);
 
   return (

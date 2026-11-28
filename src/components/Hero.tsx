@@ -129,8 +129,8 @@ export function Hero() {
       <div className="relative z-[45] px-6 pb-16 md:absolute md:bottom-[7vh] md:left-12 md:max-w-[22rem] md:px-0 md:pb-0 lg:left-20">
         {/* availability: rotating text ring around a pulsing dot */}
         <Link
-          href="/services"
-          aria-label="Available for work — see services"
+          href="#contact"
+          aria-label="Available for work — get in touch"
           className="reveal group relative mb-4 hidden h-28 w-28 md:block"
         >
           <svg
