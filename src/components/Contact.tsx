@@ -2,9 +2,10 @@
 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, ArrowUpRight } from "lucide-react";
+import { Mail, ArrowUpRight, BriefcaseBusiness } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
-import { Github, Linkedin, Instagram } from "@/components/icons";
+import { Github, Linkedin } from "@/components/icons";
+import { serviceContact } from "@/data/services";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -92,10 +93,10 @@ export function Contact() {
       icon: Github,
     },
     {
-      label: "Instagram",
-      value: "withcrpn",
-      href: "https://instagram.com/withcrpn/",
-      icon: Instagram,
+      label: "Fastwork",
+      value: serviceContact.fastwork.split("/").pop() ?? "",
+      href: serviceContact.fastwork,
+      icon: BriefcaseBusiness,
     },
   ];
 

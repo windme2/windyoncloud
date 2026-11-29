@@ -35,7 +35,7 @@ const personJsonLd = {
   sameAs: [
     "https://github.com/windme2",
     "https://linkedin.com/in/intouch-charoenphon-a89b21207/",
-    "https://instagram.com/withcrpn/",
+    "https://fastwork.com/user/windy",
   ],
   knowsAbout: ["Full-stack development", "TypeScript", "React", "Next.js", "Node.js", "DevOps", "IT infrastructure"],
 };

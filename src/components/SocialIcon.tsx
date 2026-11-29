@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { BriefcaseBusiness, Mail } from "lucide-react";
-import { Github, Instagram, Linkedin, Tiktok } from "@/components/icons";
+import { Github, Linkedin } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { serviceContact } from "@/data/services";
 
@@ -68,31 +68,17 @@ const socials = [
     icon: <Linkedin className="h-4 w-4" />,
   },
   {
-    label: "Instagram",
-    href: "https://instagram.com/withcrpn/",
-    fill: "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%)",
-    icon: <Instagram className="h-4 w-4" />,
-  },
-  {
     label: "Email",
     href: "mailto:intouch.crp@gmail.com",
     fill: "#ea4335",
     icon: <Mail size={16} strokeWidth={1.5} />,
   },
   {
-    label: "TikTok",
-    href: "https://www.tiktok.com/@windyoncloud",
-    fill: "#000000",
-    icon: <Tiktok className="h-4 w-4" />,
-    footerOnly: true,
-  },
-  {
-    // freelance profile: footer only (the hero stays personal/professional); hidden until set
+    // freelance profile; hidden when serviceContact.fastwork is ""
     label: "Fastwork",
     href: serviceContact.fastwork,
     fill: "#1b5ff2",
     icon: <BriefcaseBusiness size={16} strokeWidth={1.5} />,
-    footerOnly: true,
   },
 ].filter((s) => s.href);
 
@@ -100,28 +86,23 @@ const socials = [
 export function SocialLinks({
   size = "md",
   className,
-  all = false,
 }: {
   size?: "md" | "sm";
   className?: string;
-  /** Include footer-only links (Fastwork). */
-  all?: boolean;
 }) {
   return (
     <div className={cn("flex items-center gap-3", className)}>
-      {socials
-        .filter((s) => all || !("footerOnly" in s && s.footerOnly))
-        .map((s) => (
-          <SocialIcon
-            key={s.label}
-            label={s.label}
-            href={s.href}
-            fill={s.fill}
-            size={size}
-          >
-            {s.icon}
-          </SocialIcon>
-        ))}
+      {socials.map((s) => (
+        <SocialIcon
+          key={s.label}
+          label={s.label}
+          href={s.href}
+          fill={s.fill}
+          size={size}
+        >
+          {s.icon}
+        </SocialIcon>
+      ))}
     </div>
   );
 }

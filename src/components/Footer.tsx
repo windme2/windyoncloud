@@ -48,11 +48,12 @@ export function Footer() {
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               Bangkok, Thailand
             </p>
-            <SocialLinks size="sm" all className="md:justify-end" />
+            <SocialLinks size="sm" className="md:justify-end" />
           </div>
         </div>
 
-        <div className="mt-14 flex items-center justify-between gap-6 border-t pt-6 pr-16 md:pr-20 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+        {/* one line on every phone: smaller type and tracking below sm */}
+        <div className="mt-14 flex items-center justify-between gap-3 whitespace-nowrap border-t pt-6 pr-14 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground sm:gap-6 sm:pr-16 sm:text-[10px] sm:tracking-[0.2em] md:pr-20">
           <span>© {currentYear} windyoncloud</span>
           <span>All rights reserved</span>
         </div>
