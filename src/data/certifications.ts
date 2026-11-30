@@ -37,6 +37,13 @@ export const certifications: Certification[] = [
     hidden: true,
   },
   {
+    name: "Architecting on AWS Bootcamp",
+    issuer: "Com7 Business Certified (BOI STEM)",
+    year: "",
+    icon: "logos:aws",
+    link: "",
+  },
+  {
     name: "Software Engineer Certificate",
     issuer: "HackerRank",
     year: "",
@@ -45,11 +52,10 @@ export const certifications: Certification[] = [
     link: "",
   },
   {
-    name: "Enterprise Cybersecurity Mastery",
-    issuer: "BOI STEM",
+    name: "Data Engineer Bootcamp",
+    issuer: "Gosoft Academy, depa & Trainocate",
     year: "",
-    icon: "mdi:shield-lock-outline",
-    color: "#1e3a8a",
+    icon: "logos:databricks",
     link: "",
   },
   {
