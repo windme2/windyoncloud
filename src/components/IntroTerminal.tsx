@@ -27,7 +27,7 @@ const script: Step[] = [
       { text: "> next dev", className: "text-zinc-400 font-medium" },
       { text: " ", className: "" },
       {
-        text: "\u25B2 Next.js 16.2.9 (Turbopack)",
+        text: `\u25B2 Next.js ${process.env.NEXT_VERSION} (Turbopack)`,
         className: "text-zinc-100 font-bold",
       },
       {
