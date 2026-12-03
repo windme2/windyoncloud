@@ -16,21 +16,10 @@ const certifications = allCertifications.filter((c) => !c.hidden);
  * and dynamic theme orange category filters.
  */
 export function Skills() {
-  // Basic-level skills stay out of the grid (they weaken the picture) and are
-  // listed once, quietly, as "also familiar with". Empty groups disappear.
-  const familiar: string[] = [];
+  // every level gets a card; the badge on each card says how deep it goes. Empty groups disappear.
   const grouped = (
     Object.keys(skillsData) as Array<keyof typeof skillsData>
-  ).map((key) => {
-    const items = skillsData[key].filter((skill) => {
-      if (skill.level === "Basic") {
-        familiar.push(skill.name);
-        return false;
-      }
-      return true;
-    });
-    return { key, label: tabLabels[key], items };
-  });
+  ).map((key) => ({ key, label: tabLabels[key], items: skillsData[key] }));
   const groups = grouped.filter((g) => g.items.length > 0);
 
   const [activeKey, setActiveKey] = useState<string>(
@@ -128,14 +117,6 @@ export function Skills() {
               })}
             </ul>
 
-            {familiar.length > 0 && (
-              <p className="reveal mt-8 max-w-xs text-xs leading-relaxed text-muted-foreground">
-                <span className="font-mono uppercase tracking-[0.2em]">
-                  Also familiar ·{" "}
-                </span>
-                {familiar.join(", ")}
-              </p>
-            )}
           </div>
 
           {/* Right: every group's cards stacked in one grid cell, so switching never changes the height
