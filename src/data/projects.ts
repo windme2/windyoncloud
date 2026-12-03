@@ -241,7 +241,6 @@ export const draftProjects: Project[] = [
     year: "2025",
     role: "Full-stack developer",
     status: "MOCK",
-    diagram: { src: "/assets/diagrams/stockflow-architecture.svg", caption: "MOCK: request flow from the web app to the database" },
     gallery: [
       { src: "/assets/screenshots/stockflow-preview.webp", caption: "MOCK: stock overview" },
       { src: "/assets/screenshots/routeline-preview.webp", caption: "MOCK: purchase order screen" },

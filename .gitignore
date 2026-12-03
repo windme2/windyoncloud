@@ -48,3 +48,7 @@ next-env.d.ts
 CLAUDE.md
 AGENTS.md
 .claude/
+
+# local files kept out of the repo: PDFs dropped in the project root, Playwright MCP output
+/*.pdf
+.playwright-mcp/
