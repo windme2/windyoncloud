@@ -24,9 +24,7 @@ import {
   steps,
   faqs,
   serviceContact,
-  clientTestimonials,
 } from "@/data/services";
-import { Testimonials } from "@/components/Testimonials";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -364,17 +362,6 @@ export default function ServicesPage() {
             ))}
           </ol>
         </section>
-
-        {/* Client reviews */}
-        <Testimonials
-          lang="th"
-          items={clientTestimonials}
-          heading={
-            <>
-              เสียงจาก<span className="accent font-light">ลูกค้า</span>
-            </>
-          }
-        />
 
         {/* FAQ */}
         <section className="container max-w-4xl pt-24 md:pt-36">

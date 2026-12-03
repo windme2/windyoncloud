@@ -7,7 +7,7 @@ import { serviceContact } from "@/data/services";
 interface SocialIconProps {
   label: string;
   href: string;
-  /** Brand colour (or gradient, e.g. Instagram) that fills the circle from the bottom on hover. */
+  /** Brand colour (or a gradient) that fills the circle from the bottom on hover. */
   fill: string;
   /** Icon colour once filled: white (default) or dark (for light fills). */
   dark?: boolean;

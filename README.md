@@ -58,14 +58,14 @@ The intro is skipped for return visits in the same session. A small script in th
 - `src/app/`: pages (`/`, `/projects`, `/projects/[slug]`), the 404 page, share images, `sitemap.ts` and `robots.ts`
 - `src/components/`: one file per section (`Hero`, `About`, `Journey`, `Skills`, `Projects`, `Contact`…) plus the intro (`IntroTerminal`, `IntroSplash`) and the sky (`SkyBackground`)
 - `src/components/ScrollReveal.tsx`: the scroll and pointer motion described above
-- `src/data/`: all the content: projects, journey, skills, certifications, services, testimonials and navigation
+- `src/data/`: all the content: projects, journey, skills, certifications, services and navigation
 - `src/lib/site.ts`: the site URL
 
 The Thai `/services` page is still in `src/app/services/` but switched off (it returns 404) while freelance work moves to its own site. Set `SERVICES_LIVE` to `true` in that file to bring it back.
 
 - `public/assets/`: photos, project screenshots, cloud sprites and the CV
 
-Content changes don't need a component change. To add a project, add an entry to `projects` in `src/data/projects.ts`: its case study page, share image and sitemap entry are generated from it, and `featured: true` puts it on the home page. Sections such as testimonials and the landing page strip hide themselves when their list is empty. Entries in the `*Drafts` lists aren't shown anywhere until you move them into the live list.
+Content changes don't need a component change. To add a project, add an entry to `projects` in `src/data/projects.ts`: its case study page, share image and sitemap entry are generated from it, and `featured: true` puts it on the home page. The landing page strip hides itself when its list is empty.
 
 ## License
 

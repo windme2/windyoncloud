@@ -1,4 +1,3 @@
-import type { Testimonial } from "@/data/testimonials";
 
 /**
  * /services — freelance page (Thai). Everything on the page comes from here.
@@ -117,7 +116,7 @@ export const faqs = [
 
 /** How clients reach you. Leave a value "" to hide that channel. */
 export const serviceContact = {
-  line: "", // MOCK — e.g. "https://line.me/R/ti/p/@windyoncloud"
+  line: "", // e.g. "https://line.me/R/ti/p/@windyoncloud"
   // Fastwork profile, e.g. "https://fastwork.co/user/windyoncloud". Empty = hidden everywhere
   // (Let's talk on /services and the footer icons).
   fastwork: "https://fastwork.com/user/windy",
@@ -126,34 +125,3 @@ export const serviceContact = {
 
 /** Budget ranges offered on the inquiry form (THB). */
 export const budgets = ["ต่ำกว่า 15,000", "15,000–40,000", "40,000–100,000", "มากกว่า 100,000", "ยังไม่แน่ใจ"];
-
-// Empty = section hidden. Move entries from clientTestimonialDrafts once each client approves.
-export const clientTestimonials: Testimonial[] = [];
-
-// ───────── MOCK client reviews (Thai). Replace with real ones, and ask each client first. ─────────
-export const clientTestimonialDrafts: Testimonial[] = [
-  {
-    quote:
-      "MOCK: ส่งงานตรงเวลา อธิบายเรื่องเทคนิคให้เข้าใจง่าย Landing page โหลดเร็วมาก มีลูกค้าทักเข้ามาตั้งแต่วันแรกที่เปิดเว็บ",
-    name: "คุณ MOCK A",
-    role: "เจ้าของร้าน",
-    company: "MOCK Coffee",
-    link: "",
-  },
-  {
-    quote:
-      "MOCK: เปลี่ยนระบบสต็อกจาก Excel เป็นเว็บที่พนักงานใช้เป็นได้ในวันเดียว ตัวเลขตรงกันทุกสาขา ไม่ต้องนั่งรวมไฟล์ทุกสิ้นเดือนอีกแล้ว",
-    name: "คุณ MOCK B",
-    role: "ผู้จัดการฝ่ายปฏิบัติการ",
-    company: "บริษัท MOCK จำกัด",
-    link: "",
-  },
-  {
-    quote:
-      "MOCK: หลังส่งงานยังดูแลต่อ แจ้งปัญหาตอนไหนก็ตอบเร็ว และแก้เนื้อหาในเว็บเองได้จริงตามที่บอกไว้ตั้งแต่แรก",
-    name: "คุณ MOCK C",
-    role: "ผู้ก่อตั้ง",
-    company: "MOCK Studio",
-    link: "",
-  },
-];
